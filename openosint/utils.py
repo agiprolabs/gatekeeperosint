@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import shutil
+import sys
+from pathlib import Path
 from typing import NamedTuple
 
 from openosint.tools.exceptions import ToolNotFoundError, ToolTimeoutError
@@ -54,14 +57,17 @@ async def run_subprocess(
     ToolTimeoutError
         When the process exceeds timeout_seconds.
     """
-    if not shutil.which(binary):
+    venv_bin = str(Path(sys.executable).parent)
+    search_path = os.pathsep.join([venv_bin, os.environ.get("PATH", "")])
+    resolved_binary = shutil.which(binary, path=search_path)
+    if not resolved_binary:
         detail = f" {install_hint}" if install_hint else ""
         raise ToolNotFoundError(f"'{binary}' is not installed or not in PATH.{detail}")
 
     process: asyncio.subprocess.Process | None = None
     try:
         process = await asyncio.create_subprocess_exec(
-            binary,
+            resolved_binary,
             *args,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
