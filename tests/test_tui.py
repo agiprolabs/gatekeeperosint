@@ -10,10 +10,14 @@ from openosint.tui import OpenOSINTTui
 async def test_tui_rendering() -> None:
     """Test that the Textual TUI loads successfully without crashing and binds components."""
     app = OpenOSINTTui()
-    async with app.run_test() as _:
+    async with app.run_test() as pilot:
         # Validate title and basic configuration state
         assert app.title == "OpenOSINT — Consolidated Threat Intelligence"
         assert app.is_loading is False
+
+        # Test key bindings for focus navigation
+        await pilot.press("down")
+        await pilot.press("up")
 
         # Validate that the main screen and tab pane panels exist
         assert app.query_one("#recon-target-input") is not None

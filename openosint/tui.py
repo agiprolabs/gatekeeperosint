@@ -96,6 +96,16 @@ Button:hover {
     background: #3b82f6;
 }
 
+Button:focus {
+    background: #1d4ed8;
+    border: tall #60a5fa;
+}
+
+Checkbox:focus {
+    color: #3b82f6;
+    background: rgba(255, 255, 255, 0.05);
+}
+
 /* Scrollable Log Output */
 RichLog {
     background: #000000;
@@ -111,6 +121,11 @@ class OpenOSINTTui(App):
     TITLE = "OpenOSINT — Consolidated Threat Intelligence"
     SUB_TITLE = "Terminal UI Console"
     CSS = TUI_CSS
+
+    BINDINGS = [
+        ("down", "focus_next", "Focus Next"),
+        ("up", "focus_previous", "Focus Previous"),
+    ]
 
     # Setup core states
     is_loading = reactive(False)
