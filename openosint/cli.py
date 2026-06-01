@@ -70,11 +70,8 @@ def main(args: List[str] | None = None) -> None:
     # repl
     subparsers.add_parser("repl", help="Start the interactive natural-language REPL shell.")
 
-    # web
-    web_cmd = subparsers.add_parser("web", help="Launch the local web dashboard.")
-    web_cmd.add_argument("--host", default="127.0.0.1", help="Binding host (default: 127.0.0.1)")
-    web_cmd.add_argument("--port", type=int, default=8080, help="Port to listen on (default: 8080)")
-    web_cmd.add_argument("--no-browser", action="store_true", help="Do not open a browser window.")
+    # tui
+    subparsers.add_parser("tui", help="Start the interactive terminal user interface (TUI).")
 
     parsed = parser.parse_args(args)
 
@@ -92,9 +89,9 @@ def main(args: List[str] | None = None) -> None:
         from openosint.repl import main as run_repl
         run_repl()
 
-    elif parsed.command == "web":
-        from openosint.web_server import serve_async
-        asyncio.run(serve_async(host=parsed.host, port=parsed.port, no_browser=parsed.no_browser))
+    elif parsed.command == "tui":
+        from openosint.tui import main as run_tui
+        run_tui()
 
 if __name__ == "__main__":
     main()

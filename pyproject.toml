@@ -39,6 +39,7 @@ dependencies = [
     "python-dotenv>=1.0.0",
     "aiohttp>=3.9.0",
     "dnspython>=2.6.0",
+    "textual>=0.50.0",
 ]
 
 [project.urls]
@@ -71,31 +72,17 @@ pdf = [
 censys = [
     "censys>=2.2.0",
 ]
-web = [
-    "fastapi>=0.110.0",
-    "uvicorn[standard]>=0.29.0",
-    "sse-starlette>=1.8.0",
-    "python-dotenv>=1.0.0",
-    "anthropic>=0.25.0",
-    "playwright>=1.40.0",
-]
 all = [
     "shodan>=1.31.0",
     "ollama>=0.3.0",
     "reportlab>=4.0.0",
     "censys>=2.2.0",
-    "fastapi>=0.110.0",
-    "uvicorn[standard]>=0.29.0",
-    "sse-starlette>=1.8.0",
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["openosint*"]
 exclude = ["assets*", "docs*", "scripts*", "tests*"]
-
-[tool.setuptools.package-data]
-openosint = ["web/*.html", "web/**/*"]
 
 [tool.ruff]
 target-version = "py310"
@@ -108,9 +95,6 @@ ignore = ["E501"]
 [tool.mypy]
 ignore_missing_imports = true
 
-[[tool.mypy.overrides]]
-module = "openosint.web_server"
-ignore_errors = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
