@@ -1,22 +1,14 @@
-# openosint/tools/exceptions.py
-"""
-Shared exception hierarchy for all OSINT tool modules.
-Centralising exceptions prevents duplication across tool files
-and provides a single import point for callers.
-"""
+# openosint/exceptions.py
+"""Custom domain exceptions for OpenOSINT."""
 
+class OpenOSINTError(Exception):
+    """Base exception for all OpenOSINT errors."""
 
-class OSINTError(Exception):
-    """Base exception for all OSINT tool-related errors."""
+class ProviderError(OpenOSINTError):
+    """Raised when an external API provider encounters an error or returns a failure."""
 
+class ConfigurationError(OpenOSINTError):
+    """Raised when a required configuration value or API key is missing."""
 
-class ToolNotFoundError(OSINTError):
-    """Raised when a required external binary is absent from PATH."""
-
-
-class ToolExecutionError(OSINTError):
-    """Raised when an external tool exits with a non-zero status."""
-
-
-class ToolTimeoutError(OSINTError):
-    """Raised when a tool execution exceeds the configured time limit."""
+class TargetParseError(OpenOSINTError):
+    """Raised when an input target cannot be parsed or is of an invalid type."""
