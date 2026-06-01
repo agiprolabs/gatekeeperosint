@@ -71,7 +71,6 @@ TabPane {
     border: solid rgba(255, 255, 255, 0.05);
     padding: 0 1;
     margin-bottom: 1;
-    font-size: 13;
 }
 
 Input {
