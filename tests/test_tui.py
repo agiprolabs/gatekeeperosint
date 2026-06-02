@@ -3,7 +3,7 @@
 
 import pytest
 
-from openosint.tui import OpenOSINTTui
+from gatekeeperosint.tui import OpenOSINTTui
 
 
 @pytest.mark.asyncio

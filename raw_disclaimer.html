@@ -1,0 +1,313 @@
+<!DOCTYPE HTML>
+<html lang='en-US' XMLNS:MPC><head runat='server'>
+	                            <title>City and Borough of Juneau, AK</title>
+                                <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/>
+                                <meta http-equiv='X-UA-Compatible' content='IE=9' />
+	                            <meta http-equiv='Keywords' content='CAMA, Assessment Administration, Tax'>
+	                            <meta http-equiv='Description' content='iasWorld'>
+	                            <meta name='Copyright' content='Tyler Technologies Inc, Akanda Solutions, LLC'> 
+                                <meta name='format-detection' content='telephone=no'>
+                                <link rel='icon' href='https://property.juneau.org/favicon.ico' type='image/x-icon'>
+                                <link rel='shortcut icon' href='https://property.juneau.org/favicon.ico' type='image/x-icon'>
+                                <meta http-equiv='pragma' content='no-cache'>
+                            </head><link rel='stylesheet' href='https://property.juneau.org/styles/font-awesome.min.css' type='text/css'><link rel='stylesheet' href='https://property.juneau.org/styles/custom/override-juneau.css' type='text/css'><body id='thebody' class='normalpage' ><div id='pagewrapper'><div id='divSMaint' style='display:none;border-bottom:2px solid red;width:925'><table role='presentation' cellpadding='0' cellspacing='0' width=925><tr id='trSMaint' class='MessageBar' style='height:21px;vertical-align:middle;'><td id='tdSMaint'>&nbsp;The System is currently unavailable due to maintenance.  Please check again later.</td><td id='tdTimer' align='right'></td><td align="right" valign="middle" onmouseout="ChangeImage('out')" onmouseover="ChangeImage('over')"><img id="CloseMsgBar" src="../images/icons/Set1/closeicon-normal.gif" height="14px" alt="Hide Bar" style="vertical-align:middle; border:solid 1px white; cursor:pointer" onclick="HideBar()"  />&nbsp;</td></tr></table></div><script type='text/javascript' language='javascript'>function HideBar() { document.getElementById('divSMaint').style.display='none';SoapInvokeService(WS_ACCESS_MANAGER, 'HideBar', null, false)}function ChangeImage(el) { var img = document.getElementById('CloseMsgBar'); if (el == 'out') img.src = img.src.replace('closeicon-mouseover.gif', 'closeicon-normal.gif');  else img.src = img.src.replace('closeicon-normal.gif', 'closeicon-mouseover.gif'); }</script><input type='hidden' id='hdDefHelp' value='0'><input type='hidden' id='hdThisFile' value='search/disclaimer.aspx'><div id='outerheader'><div id='middleheader'>
+
+<header>
+    <div id='header'>
+        <div class='sitelogocontainer'>
+            <a href="https://property.juneau.org/" id="aIASWLink" tabindex="1" target="_blank" title="Click&#32;here&#32;to&#32;visit&#32;home&#32;page"><div class="sitelogo"></div></a>
+        </div>
+        <div class="HeaderSiteTitle"></div>
+        <div id='rightsection' class='HeaderLinks'>
+            <span id="RoleValue" class="HeaderLinks">
+                    </span><span id="lbRole"></span>
+            
+            <span id="lbHelp"><a class="Headerlinks Help" href="javascript:showHelp('')"
+                class='HeaderLinks' tabindex="1">
+                <img src='../images/common/icons/050.png' alt='Help' /></a> &nbsp;&nbsp; </span>
+            
+        </div>
+    </div>
+</header>
+
+<nav>
+       <div id='topmenu'><ul><li class='unsel'><a href='../forms/externallink.aspx?mode=https://juneau.org/finance/assessor-office' target='_blank' tabindex='1'><span>About Us</span></a></li><li class='unsel'><a href='../forms/externallink.aspx?mode=https://juneau.org/clerk/how-do-i' target='_blank' tabindex='1'><span>FAQ</span></a></li><li class='unsel'><a href='../forms/externallink.aspx?mode=https://juneau.org/newsroom' target='_blank' tabindex='1'><span>News</span></a></li><li class='unsel'><a href='../forms/externallink.aspx?mode=https://juneau.org/manager/connect-with-city-hall' target='_blank' tabindex='1'><span>Feedback</span></a></li><li class='unsel'><a href='../forms/externallink.aspx?mode=https://juneau.org/contact-directory' target='_blank' tabindex='1'><span>Directory</span></a></li></ul></div>
+       <div id='secondarytopmenu'><ul></ul></div>
+   </nav>
+
+<script type="text/javascript" src="../script/soap.js?250717032202"></script>
+<script type="text/javascript" src="../script/Common.js?250717032202"></script>
+<script type="text/javascript">
+
+    function HeaderClick(link) {
+        var par = window.parent;
+        if (par == window) return true;
+        var op = par.opener;
+        if (op == null) return true;
+        if (op.HeaderClick == null) return true;
+        var id = link.id;
+        var el = op.document.getElementById(id);
+        if (el == null) return true;
+        if (!confirm("This command will close the current window.\nDo you want to proceed?")) return false;
+
+        if (document.createEvent) {
+            var evt = document.createEvent('MouseEvents');
+            evt.initEvent('click', true, false);
+            el.dispatchEvent(evt);
+        } else if (typeof el.onclick == 'function') {
+            el.click();
+        }
+
+        par.close();
+        op.focus();
+        return false;
+    }
+
+    function SetMyHome(url) {
+        var DLG_SETMYHOME = "center:yes; dialogHeight:180px; dialogWidth:240px; help:no; resizable:no; status:no; title:no";
+        window.showModalDialog('../Forms/SetMyHome.aspx?url=' + url, null, DLG_SETMYHOME);
+    }
+
+
+    function ShowSimpleHelp(url) {
+        var DLG_POPUP = "scrollbar= yes, height=600, Width=800, resizable=yes, status=no, titlebar=no";
+        if (url.indexOf("?") > 0) {
+            url += "&";
+        } else {
+            url += "?";
+        }
+        window.open(url, null, DLG_POPUP);
+    }
+
+    function ViewCompleted() {
+        var url = "../Maintain/ReportSpool.aspx?simple=1&runningJobs=0&batchJobs=2";
+        window.open(url, "Reports", "status=1, toolbar=0, height=650px, width=1000px, resizable=1, scrollbars=yes");
+    }
+
+    function PopupWindow2(url) {
+        var DLG_POPUP = "dialogLeft:0; dialogTop: 0; edge: sunken; scroll: yes; center:yes; dialogHeight:750; dialogWidth:1028; help:no; resizable:yes; status:no; title:no";
+        if (url.indexOf("?") > 0) {
+            url += "&";
+        } else {
+            url += "?";
+        }
+        url += "frameset=1";
+        window.showModalDialog(url, null, DLG_POPUP);
+    }
+
+    var gLastPopup = parseInt(Math.random() * 10);
+
+    function PopupWindow(url, noToolbar, name) {
+        var win = null;
+
+        if (name == null)
+            name = "";
+        else
+            name = name.replace(' ', "");
+
+        if (win == null) {
+            if (name == null || name.length == 0) name = "popup" + (gLastPopup++ % 10);
+            var params;
+            if (noToolbar) {
+                params = "fullscreen=no, titlebar=no, location=no, menubar=no, toolbar=no, resizable=yes, scrollbars=yes, status=yes, titlebar=yes";
+            } else {
+                params = null;
+            }
+            win = window.open(url, name, params);
+        }
+        return win;
+    }
+
+    function setRole(val, form) {
+        var url = window.location.href;
+        url = url.replace("#", "");
+        var i = url.indexOf("&");
+        if (i != -1) {
+            url = url.substr(0, i);
+        }
+        var pars = SoapBuildInputParam("SelectedRole", val);
+        pars += SoapBuildInputParam("URL", url);
+        var res = SoapInvokeService(WS_PUBLIC, "AssignSelectedRole", pars);
+        if (res == -1) {
+            location.href = "../Main/Home.aspx";
+        }
+        else {
+            location.reload();
+        }
+    }
+</script>
+</div></div><div id='wrapper' class='center'><section><div id='bodyarea' >
+
+<body>
+    <script type="text/javascript" src="../script/google-recaptcha-api.js"></script>
+    <style type="text/css">       
+        #ContentPanel1 {
+            width:800px;
+            margin:0 auto;
+        }        
+        #captcha_div {
+            width:800px;          
+            text-align:center;
+            margin:0 auto;
+        }
+        #recaptcha_area {
+            margin:0 auto;
+        }
+        div_cfg {
+            margin:0 auto;
+            overflow:auto;
+        }
+    </style>
+<form name="Form1" method="post" action="./disclaimer.aspx" id="Form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="tvI8pBpw6K4veosiT60LS9d7crEUY4B/wfsbkGQfiJgt6+6uWepQTBY6cHifijE4Lhw4kA4/PokJqg2/nBp6H83WgfNAssDVAGcbi+ZErB6RiE5u/DciFrecH4WJxcWmBClGk+EeRTYI/3qLxE16fBLIcJ2uwMp661+rMZINCoywgiRQGH2dOls2J8LqQq2ow+Wc875jcGR4jw2Qz3MfkQ==" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CFCEF872" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="FACdIrCQZRJWcTAiUH0HLFzk2z1tElayWTY8sB5CBoU93r3jP18Bl21DdLw2sXdv117J4wMqk4gTcFEDlkqB38iwrAFZO62N9j/BRYcrLs80GTqjCZF5r0+oezXbEPqHDoY3M3YNeJ5dXY5TjVXG+Q==" />
+
+<div class='contentpanel'><div id="ContentPanel1">
+	
+	
+    <div id="div_cfg">
+	    
+<p style="margin:20px auto; padding: 50px; border:solid 1pt black; text-align:justify; font-family:'Poppins', sans-serif; font-size: 13px;">
+    <strong>Data Disclaimer:</strong> The information that is supplied by the City and Borough of Juneau Assessor Office is public information data and must be accepted and used with the understanding that the data was collected primarily for the use and purpose of creating a property digest per Alaska statutes. The City and Borough of Juneau Assessor Office will not be held liable as to the validity, correctness, accuracy, completeness, and/or reliability of this data (which includes maps).
+    The City and Borough of Juneau Assessor Office furthermore assumes no liability whatsoever associated with the use or misuse of this public information data.
+    Confidential accounts may have been excluded from results.
+    By clicking the "Agree" button below, I agree to the "Search Agreement" and will be directed to the search page.
+</p>
+    </div>
+
+    <div style="text-align:center;">
+        
+<button type="submit" id="btDisagree" name="btDisagree" class="Btn BtnBlue" onclick="" title="Disagree" >Disagree</button>
+        
+<button type="submit" id="btAgree" name="btAgree" class="Btn BtnBlue" onclick="" title="Agree" >Agree</button>
+    </div> 	
+	<input name="hdURL" type="hidden" id="hdURL" />
+	<input name="action" type="hidden" id="action" />
+
+</div></div>
+</form>
+</body>
+
+</div></section></div></div><footer><div id='footerarea' ><div id='footercontent' ><div id="dvFooter" style="clear:both;&#32;text-align:center;"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+<!--[if lt IE 10]><div class="hidden"><![endif]-->
+<div id="footerContainer">
+    <div id="footerFlex">
+        <div class="footerCard">
+            <img src='..\images\custom\footerlogo.png' alt="CBJ logo" />
+        </div>
+        <div id="footerMainContact">
+            <div class="footerCard">
+                <a href="https://maps.app.goo.gl/9m7Z8Un9jHsazE9o9" target="_blank">
+                    <div class="footerContent">
+                        1208 Glacier Avenue, 1st Floor<br />
+                        Juneau, AK 99801<br />
+                    </div>
+                </a>
+                <a href="tel:9075865215">
+                    Phone: (907) 586-5215 ext.4906<br />
+                </a>
+                <a href="mailto:Assessor.Office@juneau.gov" target="_blank">
+                    Assessor.Office@juneau.gov (Assessor Office)<br />
+                </a>                
+            </div>
+        </div>
+        <div id="footerSecondaryContact">
+            <div class="footerCard">
+                <a href="https://juneau.org/assembly">
+                    Assembly
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://www.youtube.com/channel/UCbC37ygkTn7MdlLadv92kaQ">
+                    Assembly Meetings on YouTube
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau-ak.municodemeetings.com/">
+                    Assembly Minutes & Agendas
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau.org/community-development/do-i-need-a-permit">
+                    Building Permit Center
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau.org/human-resources/employment-opportunities">
+                    Employment
+                </a>
+            </div>
+        </div>
+        <!-- <div id="footerSpace">
+
+        </div> -->
+        <div id="footerLinks">
+            <div class="footerCard">
+                <a href="https://juneau.org/clerk/how-do-i">
+                    How Do I?
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="http://www.juneau.org/library/">
+                    Library
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau.org/newsroom">
+                    Newsroom
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau.org/photos-webcams">
+                    Webcams & Photos
+                </a>
+            </div>
+            <div class="footerCard">
+                <a href="https://juneau.org/calendar">
+                    CBJ Calendar
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="fullWidthSeparator"></div>
+    <div id="footerCopyright">
+        <div id="copyrightLeft">
+            &#169; 2025 City and Borough of Juneau
+        </div>
+        <div id="copyrightRight"></div>
+    </div>
+</div>
+<!--[if lt IE 10]></div><![endif]-->
+
+<!--Payments Script-->
+<!--
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if(window.innerWidth < 478) {
+            const shoppingCartElement = document.querySelector('a[href="../Datalets/ViewCart.aspx"]');
+            const newDiv = document.createElement("div");
+            newDiv.style.width = "100%";
+            newDiv.style.verticalAlign = "top";
+            newDiv.style.overflow = "hidden";
+            newDiv.appendChild(shoppingCartElement);
+
+            const payableChargesContainer = document.getElementById("payableChargesContainer");
+            payableChargesContainer.appendChild(newDiv);
+        }
+
+    });
+</script>
+-->
+</div>
+<script>
+var tmpLate = "../images/cur_template";
+function getTmpLate(par)
+{
+	return tmpLate + par;
+}
+</script>
+
+
+</div></div></footer></body><script language=JavaScript>window.setTimeout("window.location.replace('../main/home.aspx')", 28790000);</script></html>

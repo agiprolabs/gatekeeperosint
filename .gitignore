@@ -149,3 +149,7 @@ openosint/index.html.txt
 # Legacy root-level VHS tape
 # openosint.tape at repo root is superseded by the organized media/tapes/ collection
 openosint.tape
+
+# SQLite Databases
+*.db
+

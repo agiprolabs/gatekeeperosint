@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "openosint"
+name = "gatekeeperosint"
 version = "2.19.0"
 description = "AI-powered OSINT agent, MCP server, and CLI. Interactive REPL + 17 tools. Anthropic Claude or local Ollama. For authorized security research use only."
 readme = "README.md"
@@ -40,25 +40,31 @@ dependencies = [
     "aiohttp>=3.9.0",
     "dnspython>=2.6.0",
     "textual>=0.50.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "greenlet>=3.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "scrapy>=2.11.0",
 ]
 
 [project.urls]
-Homepage = "https://openosint.github.io/OpenOSINT"
+Homepage = "https://gatekeeperosint.com"
 Repository = "https://github.com/OpenOSINT/OpenOSINT"
-Documentation = "https://openosint.github.io/OpenOSINT"
+Documentation = "https://gatekeeperosint.com"
 "Bug Tracker" = "https://github.com/OpenOSINT/OpenOSINT/issues"
 
 [project.scripts]
-openosint = "openosint.cli:main"
-openosint-mcp = "openosint.mcp_server:main"
+gatekeeperosint = "gatekeeperosint.cli:main"
+gatekeeperosint-mcp = "gatekeeperosint.mcp_server:main"
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
     "pytest-asyncio>=0.21",
     "pytest-cov>=7.1.0",
-    "pytest-freezegun>=0.4.2",
     "ruff>=0.1.0",
+    "httpx>=0.24.0",
 ]
 shodan = [
     "shodan>=1.31.0",
@@ -81,7 +87,7 @@ all = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["openosint*"]
+include = ["gatekeeperosint*"]
 exclude = ["assets*", "docs*", "scripts*", "tests*"]
 
 [tool.ruff]

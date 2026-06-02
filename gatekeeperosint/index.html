@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatekeeperOSINT — Developer Control Plane Portal</title>
+    <meta name="description" content="REST API and Model Context Protocol (MCP) documentation for GatekeeperOSINT, the agent-native threat graph fuser and OSINT aggregator.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #030712;
+            --bg-secondary: #090d1a;
+            --panel-bg: rgba(15, 23, 42, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        header {
+            border-bottom: 1px solid var(--panel-border);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.7);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-symbol {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--accent-emerald);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--accent-emerald);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        code, pre {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--panel-border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-border);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .badge-type {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-get { background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge-post { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); border: 1px solid rgba(59, 130, 246, 0.2); }
+
+        .endpoint-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .endpoint-row:last-child {
+            border-bottom: none;
+        }
+
+        .endpoint-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .endpoint-path {
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        input, select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--panel-border);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Playground Panels */
+        .playground-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .playground-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .output-panel {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--panel-border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .output-tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .output-tab {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            padding-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .output-tab.active {
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .output-content {
+            flex: 1;
+            overflow: auto;
+            position: relative;
+        }
+
+        #json-response {
+            white-space: pre-wrap;
+            color: #10b981;
+            font-size: 0.825rem;
+            height: 100%;
+            width: 100%;
+        }
+
+        #graph-canvas {
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            border-radius: 0.25rem;
+        }
+
+        /* Fuser Table Spec */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .spec-table th, .spec-table td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .spec-table th {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .spec-table td {
+            font-size: 0.9rem;
+        }
+
+        footer-section {
+            border-top: 1px solid var(--panel-border);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-symbol">D</div>
+                <div class="logo-text">GatekeeperOSINT</div>
+            </a>
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#apikeys">API Keys</a>
+                <a href="#mcp">MCP Setup</a>
+                <a href="#api-docs">Endpoints</a>
+                <a href="#playground">Playground</a>
+            </nav>
+            <div class="status-badge">
+                <span class="status-dot"></span> Control Plane Online
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero" id="overview">
+            <h1>Dynamic OSINT & Fuser Gateway</h1>
+            <p>Aggregate public indicators, log raw responses in cost-optimizing SQLite cache, and dynamically fuse entities into threat relationship graphs for agentic consumption.</p>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="#playground" class="btn">Launch API Playground</a>
+                <a href="#mcp" class="btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); box-shadow: none;">Configure MCP Server</a>
+            </div>
+        </section>
+
+        <!-- API Keys section -->
+        <section class="card" id="apikeys">
+            <div class="card-header">
+                <h3 class="card-title">🔑 Control Plane Authentication</h3>
+            </div>
+            <p class="card-desc">The GatekeeperOSINT REST endpoints require an API Key passed in the request header as <code>X-API-Key</code>. In development or local installations, the key defaults to <code>gatekeeper_dev_key_99</code>.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">1. Set your custom environment token:</h4>
+                    <pre><button class="copy-btn" onclick="copyText('export-cmd')">Copy</button><code id="export-cmd">export DOSSIER_API_KEY="your_custom_secret"</code></pre>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">2. Make an authorized curl query:</h4>
+                    <pre><button class="copy-btn" onclick="copyText('curl-cmd')">Copy</button><code id="curl-cmd">curl -X GET http://localhost:8000/api/v1/jobs \
+  -H "X-API-Key: gatekeeper_dev_key_99"</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- MCP Setup section -->
+        <section class="card" id="mcp">
+            <div class="card-header">
+                <h3 class="card-title">🔌 Model Context Protocol Setup</h3>
+            </div>
+            <p class="card-desc">Attach GatekeeperOSINT tools natively to Claude Code, Claude Desktop, or other agentic systems via standard Stdio communication protocols.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Claude Desktop Integration (<code>claude_desktop_config.json</code>)</h4>
+                    <pre><button class="copy-btn" onclick="copyText('mcp-config')">Copy</button><code id="mcp-config">{
+  "mcpServers": {
+    "gatekeeperosint": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "gatekeeperosint",
+        "gatekeeperosint-mcp"
+      ],
+      "env": {
+        "DOSSIER_API_KEY": "gatekeeper_dev_key_99",
+        "SHERLOCKEYE_API_KEY": "your_key_here",
+        "VIRUSTOTAL_API_KEY": "your_key_here"
+      }
+    }
+  }
+}</code></pre>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Exposed Dynamic MCP Tools:</h4>
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Tool Name</th>
+                                <th>Description / Arguments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 600; color: var(--accent-blue);">lookup_identity</td>
+                                <td>Resolves social accounts, usernames, emails, and phone digits.</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: var(--accent-blue);">lookup_infrastructure</td>
+                                <td>Checks DNS structure, SPF/DMARC records, open ports, and certificates.</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: var(--accent-blue);">lookup_exposure</td>
+                                <td>Queries leak databases, credential breaches, and pastes for target emails.</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: var(--accent-blue);">lookup_reputation</td>
+                                <td>Inspects threat levels, abuse confidence score, and AV engines verdict.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Endpoints Docs -->
+        <section class="card" id="api-docs">
+            <div class="card-header">
+                <h3 class="card-title">📖 REST Endpoints Reference</h3>
+            </div>
+            <div class="endpoint-list">
+                <div class="endpoint-row">
+                    <div class="endpoint-details">
+                        <span class="badge-type badge-post">POST</span>
+                        <span class="endpoint-path">/api/v1/investigate</span>
+                    </div>
+                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Executes OSINT target lookup, caches payload and runs fuser correlations.</span>
+                </div>
+                <div class="endpoint-row">
+                    <div class="endpoint-details">
+                        <span class="badge-type badge-get">GET</span>
+                        <span class="endpoint-path">/api/v1/jobs</span>
+                    </div>
+                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Retrieves historical search jobs query parameters and status.</span>
+                </div>
+                <div class="endpoint-row">
+                    <div class="endpoint-details">
+                        <span class="badge-type badge-get">GET</span>
+                        <span class="endpoint-path">/api/v1/entities</span>
+                    </div>
+                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Queries unique fuser resolved indicator index nodes.</span>
+                </div>
+                <div class="endpoint-row">
+                    <div class="endpoint-details">
+                        <span class="badge-type badge-get">GET</span>
+                        <span class="endpoint-path">/api/v1/entities/{entity_id}/graph</span>
+                    </div>
+                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Generates adjacency list graph linking related entities.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground -->
+        <section class="card" id="playground">
+            <div class="card-header">
+                <h3 class="card-title">🔬 Live API Playground</h3>
+            </div>
+            <p class="card-desc">Input a target and query category to execute live API lookups. The fuser will index correlations and display the visual relationship threat graph directly below.</p>
+
+            <div class="playground-container">
+                <div class="play-inputs">
+                    <div class="form-group">
+                        <label for="play-key">X-API-Key Header</label>
+                        <input type="text" id="play-key" value="gatekeeper_dev_key_99">
+                    </div>
+                    <div class="form-group">
+                        <label for="play-action">Action / Category</label>
+                        <select id="play-action" onchange="updateTargetPlaceholder()">
+                            <option value="identity">Identity</option>
+                            <option value="infrastructure">Infrastructure</option>
+                            <option value="exposure">Exposure</option>
+                            <option value="reputation">Reputation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="play-target">Search Target</label>
+                        <input type="text" id="play-target" placeholder="e.g. johndoe99 or email address">
+                    </div>
+                    <div class="form-group" style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="checkbox" id="play-deep" style="width: auto;">
+                        <label for="play-deep" style="display: inline; margin-bottom: 0;">Deep Research</label>
+                    </div>
+                    <div class="form-group" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem;">
+                        <input type="checkbox" id="play-bypass" style="width: auto;">
+                        <label for="play-bypass" style="display: inline; margin-bottom: 0;">Bypass Cache (Force query)</label>
+                    </div>
+                    <button class="btn" style="width: 100%;" onclick="runInvestigation()">Execute Investigation</button>
+                </div>
+                
+                <div class="output-panel">
+                    <div class="output-header">
+                        <div class="output-tabs">
+                            <button class="output-tab active" onclick="switchTab('json')">JSON Response</button>
+                            <button class="output-tab" onclick="switchTab('graph')">Fused Relationship Graph</button>
+                        </div>
+                        <span id="load-status" style="font-size: 0.8rem; font-weight: 600; color: var(--accent-emerald);">IDLE</span>
+                    </div>
+                    <div class="output-content">
+                        <div id="tab-json" style="height: 100%;">
+                            <pre style="height: 100%; border: none; background: transparent;"><code id="json-response">Submit a query to inspect live OSINT JSON metadata.</code></pre>
+                        </div>
+                        <div id="tab-graph" style="height: 100%; display: none; position: relative;">
+                            <canvas id="graph-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="footer-section">
+        <p>&copy; 2026 GatekeeperOSINT. Paid API-first OSINT Control Plane. For security research use only.</p>
+    </div>
+
+    <!-- Playground Controller Scripts -->
+    <script>
+        let currentTab = 'json';
+        let graphNodes = [];
+        let graphLinks = [];
+
+        function updateTargetPlaceholder() {
+            const action = document.getElementById('play-action').value;
+            const targetInput = document.getElementById('play-target');
+            if (action === 'identity') {
+                targetInput.placeholder = 'e.g. johndoe99 or user@example.com';
+            } else if (action === 'infrastructure') {
+                targetInput.placeholder = 'e.g. example.com or 8.8.8.8';
+            } else if (action === 'exposure') {
+                targetInput.placeholder = 'e.g. user@example.com';
+            } else if (action === 'reputation') {
+                targetInput.placeholder = 'e.g. 8.8.8.8 or md5/sha256 hash';
+            }
+        }
+
+        function copyText(elementId) {
+            const code = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(code);
+            alert("Copied config/command to clipboard!");
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.output-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.innerText.toLowerCase().includes(tabName)) {
+                    tab.classList.add('active');
+                }
+            });
+
+            if (tabName === 'json') {
+                document.getElementById('tab-json').style.display = 'block';
+                document.getElementById('tab-graph').style.display = 'none';
+            } else {
+                document.getElementById('tab-json').style.display = 'none';
+                document.getElementById('tab-graph').style.display = 'block';
+                drawGraph();
+            }
+        }
+
+        async function runInvestigation() {
+            const apiKey = document.getElementById('play-key').value;
+            const action = document.getElementById('play-action').value;
+            const target = document.getElementById('play-target').value.trim();
+            const deepResearch = document.getElementById('play-deep').checked;
+            const bypassCache = document.getElementById('play-bypass').checked;
+            const statusLabel = document.getElementById('load-status');
+
+            if (!target) {
+                alert("Please enter a query target.");
+                return;
+            }
+
+            statusLabel.innerText = "QUERYING...";
+            statusLabel.style.color = "var(--accent-blue)";
+            document.getElementById('json-response').innerText = "Loading lookup output from server...";
+
+            try {
+                const response = await fetch('/api/v1/investigate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': apiKey
+                    },
+                    body: JSON.stringify({
+                        target: target,
+                        action: action,
+                        deep_research: deepResearch,
+                        bypass_cache: bypassCache
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP Error ${response.status}: ${await response.text()}`);
+                }
+
+                const data = await response.json();
+                document.getElementById('json-response').innerText = JSON.stringify(data, null, 2);
+                statusLabel.innerText = "SUCCESS";
+                statusLabel.style.color = "var(--accent-emerald)";
+
+                // Fetch corresponding graph context automatically
+                await fetchGraphData(target, apiKey);
+
+            } catch (err) {
+                document.getElementById('json-response').innerText = `Error: ${err.message}`;
+                statusLabel.innerText = "FAILED";
+                statusLabel.style.color = "var(--accent-rose)";
+            }
+        }
+
+        async function fetchGraphData(target, apiKey) {
+            try {
+                // 1. Fetch resolved entities to map target to internal ID
+                const entitiesResponse = await fetch(`/api/v1/entities?query=${encodeURIComponent(target)}`, {
+                    headers: { 'X-API-Key': apiKey }
+                });
+                if (!entitiesResponse.ok) return;
+                const entities = await entitiesResponse.json();
+                if (entities.length === 0) return;
+
+                const targetEntity = entities[0];
+                
+                // 2. Fetch the threat graph adjacency list
+                const graphResponse = await fetch(`/api/v1/entities/${targetEntity.id}/graph`, {
+                    headers: { 'X-API-Key': apiKey }
+                });
+                if (!graphResponse.ok) return;
+                const graph = await graphResponse.json();
+
+                // Format nodes and links for rendering
+                graphNodes = [];
+                // Add center node
+                graphNodes.push({ id: graph.entity.id, label: graph.entity.value, type: graph.entity.entity_type, x: 0, y: 0 });
+                
+                // Add neighboring nodes
+                Object.keys(graph.nodes).forEach((id, index) => {
+                    const node = graph.nodes[id];
+                    // Arrange neighbors in a circle around center
+                    const angle = (index / Object.keys(graph.nodes).length) * 2 * Math.PI;
+                    const radius = 150;
+                    graphNodes.push({
+                        id: node.id,
+                        label: node.value,
+                        type: node.entity_type,
+                        x: Math.cos(angle) * radius,
+                        y: Math.sin(angle) * radius
+                    });
+                });
+
+                graphLinks = graph.links;
+                if (currentTab === 'graph') {
+                    drawGraph();
+                }
+
+            } catch (e) {
+                console.error("Failed to load graph data", e);
+            }
+        }
+
+        function drawGraph() {
+            const canvas = document.getElementById('graph-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Adjust canvas size
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (graphNodes.length === 0) {
+                ctx.fillStyle = "rgba(255,255,255,0.4)";
+                ctx.font = "14px Inter";
+                ctx.textAlign = "center";
+                ctx.fillText("No fused graph connections available. Try running an investigation first.", canvas.width / 2, canvas.height / 2);
+                return;
+            }
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            // Draw link lines
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(139, 92, 246, 0.25)";
+            graphLinks.forEach(link => {
+                const nodeA = graphNodes.find(n => n.id === link.entity_a);
+                const nodeB = graphNodes.find(n => n.id === link.entity_b);
+                if (nodeA && nodeB) {
+                    ctx.beginPath();
+                    ctx.moveTo(centerX + nodeA.x, centerY + nodeA.y);
+                    ctx.lineTo(centerX + nodeB.x, centerY + nodeB.y);
+                    ctx.stroke();
+                }
+            });
+
+            // Draw node bubbles
+            graphNodes.forEach((node, index) => {
+                const x = centerX + node.x;
+                const y = centerY + node.y;
+                
+                // Color configuration by entity type
+                let color = "var(--accent-blue)";
+                if (index === 0) color = "var(--accent-purple)"; // Target center
+                else if (node.type === 'ip') color = "var(--accent-emerald)";
+                else if (node.type === 'email') color = "#f59e0b";
+                else if (node.type === 'hash') color = "var(--accent-rose)";
+
+                // Glow effect
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = color;
+
+                // Draw circle
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(x, y, index === 0 ? 16 : 10, 0, 2 * Math.PI);
+                ctx.fill();
+
+                // Reset shadow
+                ctx.shadowBlur = 0;
+
+                // Draw label text
+                ctx.fillStyle = "#ffffff";
+                ctx.font = index === 0 ? "bold 12px Inter" : "10px Fira Code";
+                ctx.textAlign = "center";
+                
+                // Truncate labels if too long
+                let labelText = node.label;
+                if (labelText.length > 25) {
+                    labelText = labelText.substring(0, 22) + "...";
+                }
+                ctx.fillText(labelText, x, y - 18);
+            });
+        }
+    </script>
+</body>
+</html>
